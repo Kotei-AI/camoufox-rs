@@ -1,0 +1,21 @@
+[package]
+name = "camoufox-cli"
+description = "CLI tool for managing Camoufox browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "camoufox"
+path = "src/main.rs"
+
+[dependencies]
+camoufox-core = { path = "../camoufox-core" }
+camoufox-fingerprint = { path = "../camoufox-fingerprint" }
+clap = { version = "4", features = ["derive"] }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+indicatif = "0.17"
+console = "0.15"

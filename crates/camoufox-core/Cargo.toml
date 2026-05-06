@@ -1,0 +1,31 @@
+[package]
+name = "camoufox-core"
+description = "Core library for launching and managing Camoufox browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+camoufox-fingerprint = { path = "../camoufox-fingerprint" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+tokio = { workspace = true }
+reqwest = { workspace = true }
+rand = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+directories = "5"
+maxminddb = "0.24"
+zip = "2"
+flate2 = "1"
+tar = "0.4"
+regex = "1"
+
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+[features]
+default = ["geoip", "webgl"]
+geoip = []
+webgl = []
