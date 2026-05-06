@@ -7,14 +7,20 @@
 .idea/
 *.swp
 *.swo
+*.iml
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # Environment
 .env
+.env.*
 *.pem
 
 # Logs
 *.log
+
+# Agent instructions (local only)
+AGENTS.md
