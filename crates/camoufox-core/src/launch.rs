@@ -72,9 +72,9 @@ pub async fn launch_from_config(config: LaunchConfig) -> Result<LaunchedBrowser,
         .spawn()
         .map_err(|e| CoreError::LaunchFailed(format!("Failed to spawn: {}", e)))?;
 
-    // Try to read WebSocket endpoint from stdout
-    let ws_endpoint = if let Some(stdout) = child.stdout.take() {
-        let mut reader = BufReader::new(stdout);
+    // Read WebSocket endpoint from stderr (camoufox outputs it there)
+    let ws_endpoint = if let Some(stderr) = child.stderr.take() {
+        let mut reader = BufReader::new(stderr);
         let mut line = String::new();
         let timeout = tokio::time::Duration::from_secs(30);
 
@@ -86,7 +86,6 @@ pub async fn launch_from_config(config: LaunchConfig) -> Result<LaunchedBrowser,
                     break;
                 }
                 if line.contains("ws://") || line.contains("wss://") {
-                    // Extract the WebSocket URL
                     if let Some(start) = line.find("ws://").or_else(|| line.find("wss://")) {
                         let ws_url = line[start..].trim().to_string();
                         return Ok::<Option<String>, std::io::Error>(Some(ws_url));

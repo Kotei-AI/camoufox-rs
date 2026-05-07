@@ -5,8 +5,9 @@
 
 use crate::error::CoreError;
 use std::collections::HashMap;
+#[cfg(target_os = "linux")]
+use std::process::Child;
 
-/// A virtual display instance (Linux Xvfb).
 pub struct VirtualDisplay {
     #[cfg(target_os = "linux")]
     process: Option<Child>,

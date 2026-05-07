@@ -196,6 +196,7 @@ impl CamoufoxOptions {
 
         // Build args
         let mut args = self.args;
+        args.push("--remote-debugging-port=0".to_string());
         if self.headless {
             args.push("--headless".to_string());
         }

@@ -14,6 +14,11 @@ pub struct PresetEntry {
     pub data: HashMap<String, serde_json::Value>,
 }
 
+#[derive(Debug, Deserialize)]
+struct PresetsFile {
+    presets: HashMap<String, Vec<serde_json::Value>>,
+}
+
 /// Embedded preset data (loaded once at runtime).
 static PRESETS: OnceLock<Vec<PresetEntry>> = OnceLock::new();
 
@@ -22,10 +27,26 @@ const PRESETS_JSON: &str = include_str!("../../../data/fingerprint-presets.json"
 
 fn load_presets() -> &'static Vec<PresetEntry> {
     PRESETS.get_or_init(|| {
-        serde_json::from_str(PRESETS_JSON).unwrap_or_else(|e| {
-            tracing::error!("Failed to parse fingerprint presets: {}", e);
-            Vec::new()
-        })
+        let file: PresetsFile = match serde_json::from_str(PRESETS_JSON) {
+            Ok(f) => f,
+            Err(e) => {
+                tracing::error!("Failed to parse fingerprint presets: {}", e);
+                return Vec::new();
+            }
+        };
+
+        let mut entries = Vec::new();
+        for (os, presets) in file.presets {
+            for preset in presets {
+                let mut data: HashMap<String, serde_json::Value> = match serde_json::from_value(preset) {
+                    Ok(m) => m,
+                    Err(_) => continue,
+                };
+                data.remove("os");
+                entries.push(PresetEntry { os: os.clone(), data });
+            }
+        }
+        entries
     })
 }
 
